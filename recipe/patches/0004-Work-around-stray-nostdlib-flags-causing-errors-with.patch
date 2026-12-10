@@ -1,7 +1,7 @@
-From a451c823c38d045999608cad83b88503a52495f0 Mon Sep 17 00:00:00 2001
+From f1a005d7500699e6a08260fb971963325435da50 Mon Sep 17 00:00:00 2001
 From: "H. Vetinari" <h.vetinari@gmx.com>
 Date: Sun, 26 May 2024 13:01:28 +1100
-Subject: [PATCH 4/7] Work around stray `-nostdlib++` flags causing errors with
+Subject: [PATCH 4/8] Work around stray `-nostdlib++` flags causing errors with
  C compiler
 
 ---
@@ -11,7 +11,7 @@ Subject: [PATCH 4/7] Work around stray `-nostdlib++` flags causing errors with
  3 files changed, 14 insertions(+), 6 deletions(-)
 
 diff --git a/libcxxabi/cmake/config-ix.cmake b/libcxxabi/cmake/config-ix.cmake
-index 10f2087c68c5..c0e58f8b255c 100644
+index 1417aaf5893b..2abfc7598c07 100644
 --- a/libcxxabi/cmake/config-ix.cmake
 +++ b/libcxxabi/cmake/config-ix.cmake
 @@ -106,8 +106,11 @@ elseif(ANDROID)

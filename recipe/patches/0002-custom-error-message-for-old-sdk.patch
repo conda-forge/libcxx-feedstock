@@ -1,7 +1,7 @@
-From 70f4dc771cdf7e2a62a418cce6167944654e264d Mon Sep 17 00:00:00 2001
+From 052adc706d904666285e7963d8f32b6cf1c1eb0c Mon Sep 17 00:00:00 2001
 From: Isuru Fernando <isuruf@gmail.com>
 Date: Wed, 29 Dec 2021 19:28:35 -0800
-Subject: [PATCH 2/7] custom error message for old sdk
+Subject: [PATCH 2/8] custom error message for old sdk
 
 Co-Authored-By: H. Vetinari <h.vetinari@gmx.com>
 ---
@@ -9,7 +9,7 @@ Co-Authored-By: H. Vetinari <h.vetinari@gmx.com>
  1 file changed, 10 insertions(+), 10 deletions(-)
 
 diff --git a/libcxx/include/__configuration/availability.h b/libcxx/include/__configuration/availability.h
-index 805a9edab14b..6b6cb3c1b73d 100644
+index bcbb4e9ab5fc..8602b82a5180 100644
 --- a/libcxx/include/__configuration/availability.h
 +++ b/libcxx/include/__configuration/availability.h
 @@ -78,12 +78,12 @@
@@ -87,9 +87,9 @@ index 805a9edab14b..6b6cb3c1b73d 100644
  #  define _LIBCPP_INTRODUCED_IN_LLVM_15_ATTRIBUTE                                                                 \
 -    __attribute__((availability(macos, strict, introduced = 13.3)))                                               \
 +    __attribute__((availability(macos, strict, introduced = 13.3, message="see https://conda-forge.org/docs/maintainer/knowledge_base#newer-c-features-with-old-sdk"))) \
-     __attribute__((availability(ios, strict, introduced = 16.3)))                                                 \
-     __attribute__((availability(tvos, strict, introduced = 16.3)))                                                \
-     __attribute__((availability(watchos, strict, introduced = 9.3)))                                              \
+     __attribute__((availability(ios, strict, introduced = 16.4)))                                                 \
+     __attribute__((availability(tvos, strict, introduced = 16.4)))                                                \
+     __attribute__((availability(watchos, strict, introduced = 9.4)))                                              \
 @@ -236,7 +236,7 @@
  #    define _LIBCPP_INTRODUCED_IN_LLVM_12 1
  #  endif

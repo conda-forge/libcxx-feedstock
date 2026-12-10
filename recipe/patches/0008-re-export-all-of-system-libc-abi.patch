@@ -1,4 +1,4 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 480999bb477d23d695c321d38cdc5d429d63d396 Mon Sep 17 00:00:00 2001
 From: Isuru Fernando <isuruf@gmail.com>
 Date: Tue, 3 Nov 2026 10:00:00 -0700
 Subject: [PATCH 8/8] re-export all of system libc++abi
@@ -8,7 +8,7 @@ Subject: [PATCH 8/8] re-export all of system libc++abi
  1 file changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/libcxx/cmake/Modules/HandleLibCXXABI.cmake b/libcxx/cmake/Modules/HandleLibCXXABI.cmake
-index f823db8..28b9d88 100644
+index f823db8d1ff1..28b9d88f6c43 100644
 --- a/libcxx/cmake/Modules/HandleLibCXXABI.cmake
 +++ b/libcxx/cmake/Modules/HandleLibCXXABI.cmake
 @@ -165,7 +165,14 @@ elseif ("${LIBCXX_CXX_ABI}" STREQUAL "system-libcxxabi")

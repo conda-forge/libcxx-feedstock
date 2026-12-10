@@ -1,4 +1,4 @@
-{% set version = "24.0.0.dev2" %}
+{% set version = "24.0.0.dev3" %}
 
 {% if sys_abi is undefined %}
 {% set sys_abi = "dummy" %}
@@ -11,8 +11,8 @@ package:
 
 source:
   # - url: https://github.com/llvm/llvm-project/archive/refs/tags/llvmorg-{{ version.replace(".rc", "-rc") }}.tar.gz
-  - url: https://github.com/llvm/llvm-project/archive/59798fc8ac13ad8dbdfbc3d329d545d5563d46eb.tar.gz
-    sha256: 49da5bc98aebc0376e9ceba6a878bf79ff9acb98e68bae7e9755b7a15f992bbb
+  - url: https://github.com/llvm/llvm-project/archive/1d2d8e45db6642e2ac49038e9baaee03271e279c.tar.gz
+    sha256: 597498fb02f701e48ff9b089e2c8d7bc253b03d5125a4671905a2fd4dda54c6b
     patches:
       # See https://discourse.llvm.org/t/shipping-custom-libc-on-macos/58606
       - patches/0001-Fix-ABI-compatibility-with-system.patch    # [sys_abi == "pre-12"]
@@ -28,7 +28,7 @@ source:
       # support gcc
       - patches/0007-Fix-compiling-with-gcc.patch
       # re-export all of the system libc++abi from libc++
-      - patches/0008-reexport-all-of-system-libcxxabi.patch
+      - patches/0008-re-export-all-of-system-libc-abi.patch
 
 build:
   number: 0

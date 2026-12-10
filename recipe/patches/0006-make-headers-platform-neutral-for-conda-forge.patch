@@ -1,17 +1,17 @@
-From 87c9bb2af7aec5bf48ef76baf786a6093c119e3b Mon Sep 17 00:00:00 2001
+From 7b80088b9afde1fecfd5548ec7cee460cf40cfbe Mon Sep 17 00:00:00 2001
 From: Isuru Fernando <isuruf@gmail.com>
 Date: Wed, 29 Oct 2025 10:42:00 -0700
-Subject: [PATCH 6/7] make headers platform neutral for conda-forge
+Subject: [PATCH 6/8] make headers platform neutral for conda-forge
 
 ---
  libcxx/include/__config_site.in | 6 +++++-
  1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/libcxx/include/__config_site.in b/libcxx/include/__config_site.in
-index e6e33a2eeb2a..994c286df7b4 100644
+index 693a4b089a36..345cdcc57d66 100644
 --- a/libcxx/include/__config_site.in
 +++ b/libcxx/include/__config_site.in
-@@ -21,7 +21,11 @@
+@@ -22,7 +22,11 @@
  #cmakedefine01 _LIBCPP_HAS_THREAD_API_WIN32
  #cmakedefine01 _LIBCPP_HAS_THREAD_API_C11
  #cmakedefine _LIBCPP_DISABLE_VISIBILITY_ANNOTATIONS
