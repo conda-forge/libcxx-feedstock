@@ -1,7 +1,7 @@
-From 66a51cf52cd9d1ab2028db5b2ed2ac3992ba2323 Mon Sep 17 00:00:00 2001
+From be8aad4ff816751a00c959acf84b114a8b2d8864 Mon Sep 17 00:00:00 2001
 From: Isuru Fernando <isuruf@gmail.com>
 Date: Tue, 13 Jul 2021 01:57:06 -0500
-Subject: [PATCH 1/7] Fix ABI compatibility with system
+Subject: [PATCH 1/8] Fix ABI compatibility with system
 
 ---
  libcxx/src/locale.cpp | 16 ++++++++--------

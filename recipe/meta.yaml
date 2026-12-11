@@ -1,4 +1,4 @@
-{% set version = "24.0.0.dev2" %}
+{% set version = "24.0.0.dev3" %}
 
 {% if sys_abi is undefined %}
 {% set sys_abi = "dummy" %}
@@ -11,8 +11,8 @@ package:
 
 source:
   # - url: https://github.com/llvm/llvm-project/archive/refs/tags/llvmorg-{{ version.replace(".rc", "-rc") }}.tar.gz
-  - url: https://github.com/llvm/llvm-project/archive/59798fc8ac13ad8dbdfbc3d329d545d5563d46eb.tar.gz
-    sha256: 49da5bc98aebc0376e9ceba6a878bf79ff9acb98e68bae7e9755b7a15f992bbb
+  - url: https://github.com/llvm/llvm-project/archive/1d2d8e45db6642e2ac49038e9baaee03271e279c.tar.gz
+    sha256: 597498fb02f701e48ff9b089e2c8d7bc253b03d5125a4671905a2fd4dda54c6b
     patches:
       # See https://discourse.llvm.org/t/shipping-custom-libc-on-macos/58606
       - patches/0001-Fix-ABI-compatibility-with-system.patch    # [sys_abi == "pre-12"]
@@ -27,6 +27,8 @@ source:
       - patches/0006-make-headers-platform-neutral-for-conda-forge.patch
       # support gcc
       - patches/0007-Fix-compiling-with-gcc.patch
+      # re-export all of the system libc++abi from libc++
+      - patches/0008-re-export-all-of-system-libc-abi.patch
 
 build:
   number: 0
@@ -71,6 +73,11 @@ outputs:
         - gxx_linux-64 >=14
         - gxx_osx-64 >=14
         - gxx_osx-arm64 >=14
+    test:
+      commands:
+        # presence of std modules
+        - test -d $PREFIX/share/libc++                  # [unix]
+        - test -f $PREFIX/lib/libc++.modules.json       # [unix]
 
   - name: libcxx-devel
     build:
@@ -89,6 +96,10 @@ outputs:
       run:
         # re-enable this for osx once chrono implementation is in shared library
         - tzdata  # [linux]
+        # ensure we cannot mix debug & non-debug ABI
+        - libcxx * h*       # [hardening == "none"]
+        - libcxx * debug*   # [hardening == "debug"]
+        # but the version may be higher
         - {{ pin_subpackage("libcxx", max_pin=None) }}
         - {{ pin_subpackage("libcxx-headers", max_pin="x.x.x") }}
       run_constrained:
@@ -136,10 +147,6 @@ outputs:
 
         - bash compile_test.sh                                    # [unix]
         - compile_test.bat                                        # [win]
-
-        # presence of std modules
-        - test -d $PREFIX/share/libc++                  # [unix]
-        - test -f $PREFIX/lib/libc++.modules.json       # [unix]
 
       # Following 2 projects had issues with libc++, so check them
       # before releasing just to be sure.
@@ -191,7 +198,8 @@ outputs:
         # absence of headers
         - test ! -d $PREFIX/include/c++                 # [unix]
 
-    {% if sys_abi != "pre-12" %}
+    # currently broken, see https://github.com/conda-forge/libcxx-feedstock/issues/77
+    {% if False %}
       downstreams:              # [osx]
         # test current libcxx against old clang builds;
         # version correspondence is 0.{{ CLANG_MAJOR }}
