@@ -1,4 +1,4 @@
-{% set version = "23.1.7" %}
+{% set version = "23.1.8" %}
 
 {% if sys_abi is undefined %}
 {% set sys_abi = "dummy" %}
@@ -11,7 +11,7 @@ package:
 
 source:
   - url: https://github.com/llvm/llvm-project/archive/refs/tags/llvmorg-{{ version.replace(".rc", "-rc") }}.tar.gz
-    sha256: c1ae583704cd0dbe66cc4face8b5ce4c1a0e2424cc019812cea5c2fb739ccea2
+    sha256: 3818e67e549ac0e6787088b1e7b412611425442dbb935a0b416c1d26fe693b21
     patches:
       # See https://discourse.llvm.org/t/shipping-custom-libc-on-macos/58606
       - patches/0001-Fix-ABI-compatibility-with-system.patch    # [sys_abi == "pre-12"]
@@ -80,9 +80,9 @@ outputs:
 
   - name: libcxx-devel
     build:
-      string: h{{ PKG_HASH }}_{{ PKG_BUILDNUM }}        # [hardening == "none"]
+      string: h{{ PKG_HASH }}_{{ PKG_BUILDNUM }}  # [hardening == "none"]
       string: debug_h{{ PKG_HASH }}_{{ PKG_BUILDNUM }}  # [hardening == "debug"]
-      run_exports:                                      # [hardening == "debug"]
+      run_exports:   # [hardening == "debug"]
         # packages built with hardened lib must not be installable without extra label
         - libcxx =*=debug*                              # [hardening == "debug"]
     files:
@@ -149,16 +149,16 @@ outputs:
 
       # Following 2 projects had issues with libc++, so check them
       # before releasing just to be sure.
-      downstreams:              # [osx]
+      downstreams:   # [osx]
         - python-symengine      # [osx]
         - openturns             # [osx]
     {% endif %}
 
   - name: libcxx
     build:
-      string: h{{ PKG_HASH }}_{{ PKG_BUILDNUM }}        # [hardening == "none"]
+      string: h{{ PKG_HASH }}_{{ PKG_BUILDNUM }}  # [hardening == "none"]
       string: debug_h{{ PKG_HASH }}_{{ PKG_BUILDNUM }}  # [hardening == "debug"]
-      run_exports:                                      # [hardening == "debug"]
+      run_exports:   # [hardening == "debug"]
         # packages built with hardened lib must not be installable without extra label
         - libcxx =*=debug*                              # [hardening == "debug"]
       ignore_run_exports_from:
@@ -199,7 +199,7 @@ outputs:
 
     # currently broken, see https://github.com/conda-forge/libcxx-feedstock/issues/77
     {% if False %}
-      downstreams:              # [osx]
+      downstreams:   # [osx]
         # test current libcxx against old clang builds;
         # version correspondence is 0.{{ CLANG_MAJOR }}
         # these tests are unusual in that they use -Wl,-rpath, but not -L.
@@ -214,7 +214,7 @@ outputs:
     build:
       skip: true  # [not linux]
       # even though libcxxabi shouldn't be affected, distinguish builds
-      string: h{{ PKG_HASH }}_{{ PKG_BUILDNUM }}        # [hardening == "none"]
+      string: h{{ PKG_HASH }}_{{ PKG_BUILDNUM }}  # [hardening == "none"]
       string: debug_h{{ PKG_HASH }}_{{ PKG_BUILDNUM }}  # [hardening == "debug"]
     files:
       - lib/libc++abi.*
