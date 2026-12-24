@@ -39,6 +39,13 @@ do
     ./a.out
 done
 
+FILES=test_sources/cpp20/*.cpp
+for f in $FILES
+do
+    clang++ -stdlib=libc++ -std=c++20 -O2 -g $f $FLAGS
+    ./a.out
+done
+
 if [[ "$target_platform" == linux* ]]; then
 # tzdb integration (experimental as of v19)
 cd test_sources/tzdb
