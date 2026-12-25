@@ -26,9 +26,12 @@ source:
       - patches/0006-make-headers-platform-neutral-for-conda-forge.patch
       # support gcc
       - patches/0007-Fix-compiling-with-gcc.patch
+      # backport of https://github.com/llvm/llvm-project/pull/175849, needed for the macOS 27 SDK;
+      # same as patch 0008 on the 21.x branch
+      - patches/0008-libc-Remove-libc-s-float.h-175849.patch
 
 build:
-  number: 0
+  number: 1
   skip: true  # [win]
   skip: true  # [ppc64le or aarch64]
 
@@ -115,6 +118,8 @@ outputs:
         - echo {{ sys_abi }}                                      # [osx]
         - if not exist %LIBRARY_INC%\\c++\\v1\\iterator exit 1    # [win]
         - test -f $PREFIX/include/c++/v1/iterator                 # [unix]
+        # libc++'s <float.h> is removed by patch 0008
+        - test ! -f $PREFIX/include/c++/v1/float.h                # [unix]
 
         # make sure we inserted link to our docs wherever it is necessary;
         # i.e. everywhere there's a string "availability(macos,...,introduced=<ver>)" for osx version >10.13;
